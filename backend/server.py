@@ -29,10 +29,7 @@ client = AsyncIOMotorClient(mongo_url)
 db = client[os.environ['DB_NAME']]
 
 # ChromaDB setup for vector memory
-chroma_client = chromadb.Client(Settings(
-    chroma_db_impl="duckdb+parquet",
-    persist_directory=str(ROOT_DIR / "chroma_db")
-))
+chroma_client = chromadb.PersistentClient(path=str(ROOT_DIR / "chroma_db"))
 
 try:
     memory_collection = chroma_client.create_collection("whatsapp_memory")
